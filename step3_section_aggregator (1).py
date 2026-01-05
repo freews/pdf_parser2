@@ -13,7 +13,7 @@ from html.parser import HTMLParser
 STRUCTURE_FILE = "./out2/pdf_structure.json"
 MD_FOLDER = "./out2/md"
 OUTPUT_JSON = "./out2/section_content.json"
-PDF_PATH = "/source_doc/NVM-Express-Base-Specification-Revision-2p3.pdf"
+PDF_PATH = "./source_doc/NVM-Express-Base-Specification-Revision-2p3.pdf"
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -331,7 +331,7 @@ def main():
         title = section.get('title', 'Unknown')
         start_page = section.get('start_page', 0)
         
-        if start_page > 1 and start_page < 25:
+        if  start_page < 25:
             logger.info(f"[{i+1}/{total}] Skipping: {title} (Page {start_page})")
             continue
         
